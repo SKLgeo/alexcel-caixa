@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1013">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <title>Alexcel · Caixa</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="marca/favicon-64.png">
+  <link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- abrindo -->
+  <div id="telaAbrindo" class="tela-centro">
+    <img class="abrindo-logo" src="marca/simbolo.svg" alt="">
+  </div>
+
+  <!-- entrar -->
+  <main id="telaEntrar" class="tela-entrar" hidden>
+    <div class="entrar-caixa">
+      <img class="entrar-logo" src="marca/logo.png" alt="">
+      <p class="entrar-titulo">Controle do caixa</p>
+      <form id="formEntrar" autocomplete="on" novalidate>
+        <label class="campo">
+          <span>Usuário</span>
+          <input id="entrarUsuario" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ex.: alex">
+        </label>
+        <label class="campo">
+          <span>Senha</span>
+          <div class="senha-linha">
+            <input id="entrarSenha" name="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+            <button type="button" class="botao-olho" id="entrarOlho" aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </label>
+        <p id="entrarErro" class="erro" hidden></p>
+        <button class="botao-grande primario" id="entrarBotao" type="submit">Entrar</button>
+        <p class="entrar-ajuda">Esqueceu a senha? Peça ao administrador para trocar.</p>
+      </form>
+    </div>
+    <p class="rodape-skl">Sistema desenvolvido por <b>SKL Soluções Digitais</b></p>
+  </main>
+
+  <!-- sem acesso -->
+  <main id="telaSemAcesso" class="tela-centro" hidden>
+    <div class="cartao aviso-tela">
+      <h2>Sem acesso</h2>
+      <p id="semAcessoTexto">Este usuário não tem acesso a este caixa.</p>
+      <button class="botao-grande" id="semAcessoSair">Sair</button>
+    </div>
+  </main>
+
+  <!-- sistema -->
+  <div id="telaApp" hidden>
+    <header class="topo">
+      <img class="topo-logo" src="marca/logo.png" alt="">
+      <div class="topo-dir">
+        <span id="conexao" class="conexao" title="Conectado"></span>
+        <span id="topoNome" class="topo-nome"></span>
+      </div>
+    </header>
+
+    <nav class="menu" id="menu">
+      <button data-ir="inicio" class="ativo"><span class="ic">⌂</span><span>Início</span></button>
+      <button data-ir="movimentos"><span class="ic">≡</span><span>Movimentos</span></button>
+      <button data-ir="pendentes"><span class="ic">⏱</span><span>A receber</span><i id="selPendentes" class="selo" hidden></i></button>
+      <button data-ir="pessoas"><span class="ic">☺</span><span>Pessoas</span></button>
+      <button data-ir="mais"><span class="ic">⋯</span><span>Mais</span></button>
+    </nav>
+
+    <main class="conteudo" id="conteudo"></main>
+  </div>
+
+  <div id="aviso" class="aviso" role="status" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase/supabase.js"></script>
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

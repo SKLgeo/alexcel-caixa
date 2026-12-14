@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Símbolo Alexcel: anéis com brilho laranja (o "alto-falante" da arte original), traços de circuito e o "A" no centro. -->
+  <defs>
+    <radialGradient id="fundo" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#24272E"/>
+      <stop offset="0.6" stop-color="#15171C"/>
+      <stop offset="1" stop-color="#0B0C0F"/>
+    </radialGradient>
+    <linearGradient id="laranja" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD08A"/>
+      <stop offset="0.45" stop-color="#FF9A2E"/>
+      <stop offset="1" stop-color="#F2600C"/>
+    </linearGradient>
+    <linearGradient id="laranjaA" gradientUnits="userSpaceOnUse" x1="200" y1="185" x2="312" y2="300">
+      <stop offset="0" stop-color="#FFD08A"/>
+      <stop offset="0.45" stop-color="#FF9A2E"/>
+      <stop offset="1" stop-color="#F2600C"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A606B"/>
+      <stop offset="0.5" stop-color="#2B2F36"/>
+      <stop offset="1" stop-color="#4A4F58"/>
+    </linearGradient>
+    <radialGradient id="nucleo" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#2E323A"/>
+      <stop offset="1" stop-color="#111317"/>
+    </radialGradient>
+    <filter id="brilho" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="brilhoLeve" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  
+
+  
+
+  <!-- anel externo metálico + marcações -->
+  <circle cx="256" cy="246" r="178" fill="none" stroke="url(#metal)" stroke-width="12"/>
+  <circle cx="256" cy="246" r="160" fill="none" stroke="#FF8A1F" stroke-opacity="0.55" stroke-width="10" stroke-dasharray="2.5 9"/>
+
+  <!-- anel principal com brilho -->
+  <circle cx="256" cy="246" r="132" fill="none" stroke="url(#laranja)" stroke-width="15" filter="url(#brilho)"/>
+  <circle cx="256" cy="246" r="106" fill="none" stroke="#FF9A2E" stroke-opacity="0.35" stroke-width="3"/>
+
+  <!-- núcleo -->
+  <circle cx="256" cy="246" r="92" fill="url(#nucleo)"/>
+  <circle cx="256" cy="246" r="92" fill="none" stroke="#FFB45A" stroke-opacity="0.8" stroke-width="4" filter="url(#brilhoLeve)"/>
+
+  <!-- "A" -->
+  <g fill="none" stroke="url(#laranjaA)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilhoLeve)">
+    <path d="M210 296 L256 190 L302 296"/>
+    <path d="M229 254 H283"/>
+  </g>
+
+  <!-- traço de circuito saindo do anel (assinatura) -->
+  <g fill="none" stroke="url(#laranja)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilhoLeve)">
+    <path d="M370 340 L404 374 H452"/>
+  </g>
+  <circle cx="452" cy="374" r="11" fill="#FFB45A" filter="url(#brilhoLeve)"/>
+</svg>
