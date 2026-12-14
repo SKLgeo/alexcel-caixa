@@ -343,3 +343,31 @@ dialog.folha.pequena { width: min(430px, calc(100vw - 24px)); }
 .aviso button { background: none; border: none; color: var(--marca2); font-weight: 700; padding: 4px 6px; }
 @keyframes subir { from { opacity: 0; transform: translate(-50%, 10px); } }
 @media (min-width: 900px) { .aviso { bottom: 28px; } }
+
+/* ---------------------------------------------------------------- tutoriais */
+.topo-ajuda { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--marca); background: rgba(255, 138, 31, .12); color: var(--marca); font-weight: 800; font-size: 17px; line-height: 1; padding: 0; }
+.topo-ajuda:hover { background: rgba(255, 138, 31, .22); }
+.ajuda-atalho { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; color: var(--texto); border-style: dashed; }
+.ajuda-atalho .ic { font-size: 26px; }
+.ajuda-atalho > span:nth-child(2) { flex: 1; }
+.ajuda-atalho small { display: block; color: var(--suave); font-size: 14px; margin-top: 2px; }
+.ajuda-atalho .seta { color: var(--marca); font-size: 26px; }
+.mais-item.destaque .ic { background: rgba(255, 138, 31, .16); }
+.tuto-grupo { margin-bottom: 18px; }
+.tuto-grupo > h3 { margin: 0 4px 8px; color: var(--marca); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; }
+.tuto-grupo > .cartao { padding: 4px 6px; }
+.tuto + .tuto { border-top: 1px solid var(--linha); }
+.tuto > summary { display: flex; align-items: center; gap: 12px; padding: 14px 8px; cursor: pointer; list-style: none; font-size: 17px; }
+.tuto > summary::-webkit-details-marker { display: none; }
+.tuto > summary .ic { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--painel2); display: grid; place-items: center; font-size: 19px; }
+.tuto > summary b { flex: 1; font-weight: 600; }
+.tuto > summary .seta { color: var(--suave); font-size: 24px; transition: transform .15s; }
+.tuto[open] > summary .seta { transform: rotate(90deg); color: var(--marca); }
+.tuto[open] > summary b { color: var(--marca); }
+.tuto .passos { margin: 2px 8px 6px 6px; font-size: 17px; line-height: 1.5; }
+.tuto .passos li::marker { color: var(--marca); font-weight: 800; }
+.tuto .passos b { color: #fff; }
+.tuto .dica { margin: 6px 8px 12px; padding: 10px 12px; background: rgba(255, 138, 31, .08); border-radius: 12px; color: var(--texto); font-size: 15px; }
+.tuto > .botao { margin: 2px 8px 16px; }
+.tuto-skl { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.tuto-skl small { color: var(--suave); font-size: 14px; margin-bottom: 6px; }

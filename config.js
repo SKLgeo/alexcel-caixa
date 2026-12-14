@@ -3,7 +3,7 @@
 window.SKL_CAIXA = {
   "slug": "alexcel",
   "nome": "Alexcel",
-  "versao": "1.0.0",
+  "versao": "1.0.1",
   "cores": {
     "marca": "#FF8A1F",
     "marca2": "#FFC47A",

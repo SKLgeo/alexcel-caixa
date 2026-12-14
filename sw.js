@@ -1,6 +1,6 @@
 // SKL Caixa — service worker: guarda as telas para abrir rápido e funcionar como aplicativo.
 // Os dados (Supabase) nunca passam por aqui. O gerar.js troca a versão a cada publicação.
-const CACHE = "sklcx-alexcel-1.0.0-mxmlom7v";
+const CACHE = "sklcx-alexcel-1.0.1-mxmm2t77";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith("sklcx-alexcel-") && k !== CACHE) await caches.delete(k);

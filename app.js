@@ -170,19 +170,22 @@
   }
 
   // ---------------------------------------------------------------- navegação
-  const PAGINAS = { inicio: paginaInicio, movimentos: paginaMovimentos, pendentes: paginaPendentes, pessoas: paginaPessoas, mais: paginaMais };
+  const PAGINAS = { inicio: paginaInicio, movimentos: paginaMovimentos, pendentes: paginaPendentes, pessoas: paginaPessoas, mais: paginaMais, tutoriais: paginaTutoriais };
   function ir(p, semHistorico) {
     if (!PAGINAS[p]) p = "inicio";
     const mudou = E.pagina !== p;
     E.pagina = p;
-    document.querySelectorAll("#menu button").forEach((b) => b.classList.toggle("ativo", b.dataset.ir === p));
+    document.querySelectorAll("#menu button").forEach((b) => b.classList.toggle("ativo", b.dataset.ir === (p === "tutoriais" ? "mais" : p)));
     if (mudou && !semHistorico && p !== "inicio") history.pushState({ pagina: p }, "");
     desenhar(true);
   }
   $("menu").addEventListener("click", (e) => { const b = e.target.closest("button[data-ir]"); if (b) ir(b.dataset.ir); });
+  $("topoAjuda").addEventListener("click", () => ir("tutoriais"));
 
   let desenhando = 0;
   async function desenhar(rolarTopo) {
+    // na leitura dos tutoriais, a atualização automática não redesenha a tela (fecharia o que a pessoa está lendo)
+    if (!rolarTopo && E.pagina === "tutoriais" && $("listaTuto")) { atualizarSeloPendentes(); return; }
     const vez = ++desenhando;
     try {
       const html = await PAGINAS[E.pagina]();
@@ -310,7 +313,10 @@
       <section class="cartao">
         <div class="cartao-cab"><h3>Últimas anotações</h3><button class="link" data-acao="ir" data-p="movimentos">Ver tudo</button></div>
         <div class="lista">${rec.length ? rec.map((m) => itemMov(m)).join("") : vazio("Nada anotado ainda. Toque em “Entrou dinheiro” para começar.")}</div>
-      </section>`;
+      </section>
+
+      <button class="cartao ajuda-atalho" data-acao="ir" data-p="tutoriais"><span class="ic">📖</span>
+        <span><b>Esqueceu como faz alguma coisa?</b><small>Veja os tutoriais com o passo a passo</small></span><span class="seta">›</span></button>`;
   }
 
   // ---------------------------------------------------------------- MOVIMENTOS
@@ -457,6 +463,7 @@
     const item = (m, ic, t, sub, extra = "") => `<button class="mais-item ${extra}" data-acao="mais" data-m="${m}"><span class="ic">${ic}</span><span><b>${t}</b><small>${sub}</small></span><span class="seta">›</span></button>`;
     return `
       <section class="cartao menu-mais">
+        ${item("tutoriais", "📖", "Tutoriais", "Passo a passo de cada coisa do sistema", "destaque")}
         ${E.admin ? item("usuarios", "👥", "Usuários", "Quem pode entrar no sistema") : ""}
         ${item("senha", "🔑", "Trocar minha senha", "Escolha uma senha nova")}
         ${item("planilha", "⬇", "Baixar planilha", "Para abrir no Excel")}
@@ -473,13 +480,60 @@
       <p class="rodape-skl">${h(CFG.nome)} · versão ${h(CFG.versao || "")}<br>Sistema desenvolvido por <b>SKL Soluções Digitais</b></p>`;
   }
   function acaoMais(m) {
-    if (m === "usuarios") abrirUsuarios();
+    if (m === "tutoriais") ir("tutoriais");
+    else if (m === "usuarios") abrirUsuarios();
     else if (m === "senha") trocarSenha();
     else if (m === "planilha") escolherPlanilha();
     else if (m === "lixeira") abrirLixeira();
     else if (m === "instalar") instalarApp();
     else if (m === "sair") sair();
   }
+
+  // ---------------------------------------------------------------- TUTORIAIS
+  async function paginaTutoriais() {
+    const grupos = (window.TUTORIAIS || []).map((g) => {
+      const itens = g.itens.filter((t) => !t.admin || E.admin).map((t) => {
+        const f = t.fazer;
+        const botao = f ? `<button class="botao primario" data-acao="${f.acao}"${f.p ? ` data-p="${f.p}"` : ""}${f.f ? ` data-f="${f.f}"` : ""}${f.m ? ` data-m="${f.m}"` : ""}>${h(f.rotulo)} ›</button>` : "";
+        const busca = sem([t.t, t.palavras || "", t.p.join(" ").replace(/<[^>]+>/g, "")].join(" "));
+        return `<details class="tuto" data-busca="${h(busca)}"><summary><span class="ic">${t.ic}</span><b>${h(t.t)}</b><span class="seta">›</span></summary>
+          <ol class="passos">${t.p.map((x) => `<li>${x}</li>`).join("")}</ol>
+          ${t.d ? `<p class="dica">💡 ${t.d}</p>` : ""}${botao}</details>`;
+      }).join("");
+      return itens ? `<section class="tuto-grupo"><h3>${h(g.grupo)}</h3><div class="cartao">${itens}</div></section>` : "";
+    }).join("");
+    return `
+      <section class="saudacao"><h1>📖 Tutoriais</h1><p>Toque no assunto para ver o passo a passo.</p></section>
+      <div class="busca"><input id="buscaTuto" type="search" placeholder="O que você quer fazer? (ex.: fiado, senha, planilha)" autocomplete="off"></div>
+      <div id="listaTuto">${grupos}</div>
+      <p id="tutoNada" class="vazio-linha" hidden>Nada encontrado. Tente outra palavra.</p>
+      <section class="cartao tuto-skl">
+        <b>Ainda com dúvida?</b><small>Fale com a SKL Soluções Digitais pelo WhatsApp.</small>
+        <a class="botao whats" href="https://wa.me/5566992737646?text=${encodeURIComponent("Olá! Preciso de ajuda com o sistema do caixa (" + CFG.nome + ").")}" target="_blank" rel="noopener">WhatsApp da SKL</a>
+      </section>`;
+  }
+  paginaTutoriais.depois = () => {
+    const campo = $("buscaTuto");
+    if (!campo) return;
+    campo.addEventListener("input", () => {
+      const q = sem(campo.value.trim());
+      let algum = false;
+      document.querySelectorAll("#listaTuto .tuto-grupo").forEach((g) => {
+        let vis = 0;
+        g.querySelectorAll(".tuto").forEach((t) => {
+          const ok = !q || q.split(/\s+/).every((p) => t.dataset.busca.includes(p));
+          t.hidden = !ok; if (ok) vis++;
+          if (q && ok && vis <= 2) t.open = true; else if (!q) t.open = false;
+        });
+        g.hidden = !vis; if (vis) algum = true;
+      });
+      $("tutoNada").hidden = algum;
+    });
+    // abrir um tutorial fecha os outros (fica mais fácil de ler no celular)
+    document.querySelectorAll("#listaTuto .tuto").forEach((d) => d.addEventListener("toggle", () => {
+      if (d.open && !campo.value.trim()) document.querySelectorAll("#listaTuto .tuto[open]").forEach((o) => { if (o !== d) o.open = false; });
+    }));
+  };
 
   // ---------------------------------------------------------------- ANOTAR (entrada / saída)
   function abrirMovimento({ tipo, mov, contato }) {
